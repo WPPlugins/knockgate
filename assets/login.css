@@ -1,0 +1,902 @@
+body.qbls-login {
+	--qbls-bg: #f0f0f1;
+	--qbls-bg2: #f0f0f1;
+	--qbls-angle: 160deg;
+	--qbls-card: #ffffff;
+	--qbls-text: #1d2327;
+	--qbls-muted: #50575e;
+	--qbls-accent: #2271b1;
+	--qbls-accent-text: #ffffff;
+	--qbls-link: #2271b1;
+	--qbls-field-bg: #ffffff;
+	--qbls-field-border: #8c8f94;
+	--qbls-radius: 4px;
+	--qbls-width: 320px;
+	--qbls-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	--qbls-card-border: #dcdcde;
+	--qbls-card-radius: calc(var(--qbls-radius) * 1.4);
+	--qbls-card-surface: var(--qbls-card);
+	--qbls-field-surface: var(--qbls-field-bg);
+	--qbls-field-line: var(--qbls-field-border);
+	--qbls-soft-line: color-mix(in srgb, var(--qbls-field-border) 55%, transparent);
+	--qbls-shadow: 0 1px 3px rgba(0, 0, 0, .04);
+	--qbls-focus: color-mix(in srgb, var(--qbls-accent) 32%, transparent);
+	--qbls-accent-hover: color-mix(in srgb, var(--qbls-accent) 86%, #000);
+	--qbls-page-text: var(--qbls-muted);
+	--qbls-error: #d63638;
+	--qbls-ok: #00a32a;
+}
+
+body.qbls-login #login .qbls-captcha {
+	display: flex;
+	justify-content: center;
+	margin: 2px 0 18px;
+	container-type: inline-size;
+}
+body.qbls-login #login .qbls-captcha iframe {
+	max-width: none;
+}
+@container (max-width: 303px) {
+	.qbls-captcha .g-recaptcha,
+	.qbls-captcha .h-captcha {
+		transform: scale(.88);
+		transform-origin: center top;
+		margin-bottom: -9px;
+	}
+}
+body.qbls-preview #login .qbls-captcha:empty::before {
+	content: "CAPTCHA";
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 100%;
+	height: 64px;
+	border: 1px dashed var(--qbls-field-line);
+	border-radius: var(--qbls-radius);
+	color: var(--qbls-muted);
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .12em;
+}
+
+body.qbls-login #login .qbls-note {
+	margin: 0 0 16px;
+	color: var(--qbls-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+body.qbls-login #login .qbls-form-title {
+	margin: 0 0 6px;
+	color: var(--qbls-text);
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 1.35;
+}
+
+body.qbls-login #login .qbls-code-input {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 58px;
+	margin: 4px 0 16px;
+	padding: 8px 10px 8px calc(10px + .32em);
+	font-size: 28px;
+	font-weight: 600;
+	line-height: 1.3;
+	letter-spacing: .32em;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+body.qbls-login #login .qbls-code-input::placeholder {
+	letter-spacing: .32em;
+	opacity: .35;
+}
+body.qbls-login #login .qbls-trust {
+	margin: 0 0 16px;
+	font-size: 13px;
+}
+body.qbls-login #login .qbls-trust label {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.4;
+}
+body.qbls-login #login .qbls-trust input[type=checkbox] {
+	margin: 0;
+}
+body.qbls-login #login .qbls-alt-methods {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin: 18px 0 0;
+	padding: 16px 0 0;
+	border-top: 1px solid var(--qbls-soft-line);
+	list-style: none;
+}
+body.qbls-design:not(.qbls-l-minimal) #login .qbls-alt-methods {
+	align-items: center;
+}
+body.qbls-login:not(.qbls-design) #login .qbls-alt-methods {
+	margin-top: 20px;
+	padding: 0 24px;
+	border-top: 0;
+}
+body.qbls-login #login .qbls-alt-methods li {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+}
+body.qbls-login #login .qbls-alt-methods a,
+body.qbls-login #login .qbls-alt-methods button {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--qbls-link);
+	font: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+body.qbls-login #login .qbls-alt-methods a:hover,
+body.qbls-login #login .qbls-alt-methods button:hover {
+	text-decoration: underline;
+}
+
+body.qbls-login #login .qbls-rules {
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+	font-size: 12.5px;
+	line-height: 1.45;
+}
+body.qbls-login #login .qbls-rules li {
+	position: relative;
+	margin: 5px 0;
+	padding-left: 24px;
+	color: var(--qbls-muted);
+}
+body.qbls-login #login .qbls-rules li::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	top: 1px;
+	box-sizing: border-box;
+	width: 15px;
+	height: 15px;
+	border: 1.5px solid var(--qbls-field-line);
+	border-radius: 50%;
+}
+body.qbls-login #login .qbls-rules li.is-ok {
+	color: var(--qbls-text);
+}
+body.qbls-login #login .qbls-rules li.is-ok::before {
+	border-color: var(--qbls-ok);
+	background: var(--qbls-ok);
+}
+body.qbls-login #login .qbls-rules li.is-ok::after {
+	content: "";
+	position: absolute;
+	left: 5.5px;
+	top: 3.5px;
+	width: 3px;
+	height: 7px;
+	border: solid #fff;
+	border-width: 0 1.5px 1.5px 0;
+	transform: rotate(45deg);
+}
+body.qbls-login #login .qbls-rules li.is-bad {
+	color: var(--qbls-error);
+}
+body.qbls-login #login .qbls-rules li.is-bad::before {
+	border-color: var(--qbls-error);
+}
+body.qbls-login #login .qbls-rules li.is-bad::after {
+	content: "";
+	position: absolute;
+	left: 4px;
+	top: 8px;
+	width: 7px;
+	height: 1.5px;
+	background: var(--qbls-error);
+}
+
+body.qbls-login #login .qbls-form .qbls-note:last-child {
+	margin-bottom: 0;
+}
+
+body.qbls-design {
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	height: auto;
+	min-height: 100vh;
+	min-height: 100dvh;
+	padding: 48px 16px;
+	background-color: var(--qbls-bg);
+	background-image: linear-gradient(var(--qbls-angle), var(--qbls-bg), var(--qbls-bg2));
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+	color: var(--qbls-text);
+	font-family: var(--qbls-font);
+	font-size: 14px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+html:has(body.qbls-design) {
+	height: auto;
+	min-height: 100%;
+}
+body.qbls-design #login {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--qbls-width);
+	margin: 0 auto;
+	padding: 0;
+}
+body.qbls-design #login :is(h1, .wp-login-logo) {
+	margin: 0;
+	padding: 0;
+}
+body.qbls-design #login :is(h1, .wp-login-logo) a {
+	display: block;
+	max-width: 100%;
+	width: var(--qbls-logo-w, 84px);
+	height: var(--qbls-logo-h, 84px);
+	margin: 0 auto 24px;
+	background-image: var(--qbls-logo, none);
+	background-size: contain;
+	background-position: center;
+	background-repeat: no-repeat;
+	outline: 0;
+}
+body.qbls-design.qbls-logo-text #login :is(h1, .wp-login-logo) a {
+	width: auto;
+	height: auto;
+	margin: 0 auto 22px;
+	overflow: visible;
+	background: none;
+	color: var(--qbls-text);
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -.01em;
+	text-align: center;
+	text-indent: 0;
+	text-decoration: none;
+	white-space: normal;
+}
+body.qbls-design #login :is(h1, .wp-login-logo) a:focus-visible {
+	outline: 2px solid var(--qbls-accent);
+	outline-offset: 4px;
+	border-radius: 4px;
+	box-shadow: none;
+}
+
+body.qbls-design #login .qbls-intro {
+	margin: 0 0 22px;
+	text-align: center;
+}
+body.qbls-design #login .qbls-heading {
+	margin: 0 0 6px;
+	color: var(--qbls-text);
+	font-size: 22px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -.015em;
+}
+body.qbls-design #login .qbls-welcome {
+	color: var(--qbls-muted);
+	font-size: 14px;
+	line-height: 1.55;
+}
+body.qbls-design #login .qbls-heading:empty,
+body.qbls-design #login .qbls-welcome:empty,
+body.qbls-design #login .qbls-intro:has(.qbls-heading:empty):has(.qbls-welcome:empty) {
+	display: none;
+}
+body.qbls-design #login .qbls-heading:empty + .qbls-welcome {
+	font-size: 14.5px;
+}
+
+body.qbls-design #login form {
+	margin: 0;
+	padding: 0;
+	overflow: visible;
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	font-weight: 400;
+}
+body.qbls-design #login form p {
+	margin: 0;
+}
+body.qbls-design #login label {
+	display: inline-block;
+	margin: 0 0 6px;
+	color: var(--qbls-text);
+	font-size: 13.5px;
+	font-weight: 500;
+	line-height: 1.4;
+}
+body.qbls-design #login :is(input[type=text], input[type=password], input[type=email], input[type=number], input[type=tel], input[type=url], select, .input) {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 46px;
+	max-height: none;
+	margin: 0 0 18px;
+	padding: 10px 14px;
+	border: 1px solid var(--qbls-field-line);
+	border-radius: var(--qbls-radius);
+	background: var(--qbls-field-surface);
+	box-shadow: none;
+	color: var(--qbls-text);
+	font-family: inherit;
+	font-size: 16px;
+	line-height: 1.4;
+	transition: border-color .15s, box-shadow .15s, background-color .15s;
+}
+body.qbls-design #login :is(input[type=text], input[type=password], input[type=email], input[type=number], input[type=tel], input[type=url], select, .input):focus {
+	border-color: var(--qbls-accent);
+	box-shadow: 0 0 0 3px var(--qbls-focus);
+	outline: 2px solid transparent;
+}
+body.qbls-design #login input::placeholder {
+	color: var(--qbls-muted);
+	opacity: .75;
+}
+body.qbls-design #login input:-webkit-autofill,
+body.qbls-design #login input:-webkit-autofill:hover,
+body.qbls-design #login input:-webkit-autofill:focus {
+	-webkit-text-fill-color: var(--qbls-text);
+	caret-color: var(--qbls-text);
+	box-shadow: 0 0 0 1000px var(--qbls-field-bg) inset;
+	transition: background-color 9999s ease-out;
+}
+body.qbls-design #login input:-webkit-autofill:focus {
+	box-shadow: 0 0 0 1000px var(--qbls-field-bg) inset, 0 0 0 3px var(--qbls-focus);
+}
+body.qbls-design #login .qbls-code-input {
+	min-height: 60px;
+	font-size: 28px;
+	letter-spacing: .32em;
+}
+
+body.qbls-design #login .wp-pwd {
+	position: relative;
+}
+body.qbls-design #login .wp-pwd input {
+	padding-right: 50px;
+}
+body.qbls-design #login .button.wp-hide-pw {
+	position: absolute;
+	top: 0;
+	right: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	min-width: 46px;
+	height: 46px;
+	min-height: 46px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--qbls-radius);
+	background: transparent;
+	box-shadow: none;
+	color: var(--qbls-muted);
+}
+body.qbls-design #login .button.wp-hide-pw:hover {
+	color: var(--qbls-text);
+	background: transparent;
+}
+body.qbls-design #login .button.wp-hide-pw:focus {
+	box-shadow: none;
+	outline: 0;
+}
+body.qbls-design #login .button.wp-hide-pw:focus-visible {
+	box-shadow: 0 0 0 3px var(--qbls-focus);
+}
+body.qbls-design #login .button.wp-hide-pw .dashicons {
+	position: static;
+	top: 0;
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+}
+
+body.qbls-design #login .forgetmenot {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	float: none;
+	margin: 0 0 18px;
+}
+body.qbls-design #login .forgetmenot label,
+body.qbls-design #login .pw-weak label {
+	margin: 0;
+	font-size: 13.5px;
+	font-weight: 400;
+}
+body.qbls-design #login input[type=checkbox] {
+	position: relative;
+	flex: none;
+	width: 18px;
+	min-width: 18px;
+	height: 18px;
+	margin: 0;
+	border: 1px solid var(--qbls-field-line);
+	border-radius: min(var(--qbls-radius), 5px);
+	background: var(--qbls-field-surface);
+	box-shadow: none;
+	vertical-align: middle;
+}
+body.qbls-design #login input[type=checkbox]:checked {
+	border-color: var(--qbls-accent);
+	background: var(--qbls-accent);
+}
+body.qbls-design #login input[type=checkbox]:checked::before {
+	content: "";
+	display: block;
+	float: none;
+	box-sizing: content-box;
+	width: 4px;
+	height: 9px;
+	margin: 2px auto 0;
+	border: solid var(--qbls-accent-text);
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+body.qbls-design #login input[type=checkbox]:focus {
+	box-shadow: 0 0 0 3px var(--qbls-focus);
+	outline: 2px solid transparent;
+	border-color: var(--qbls-accent);
+}
+
+body.qbls-design #login p.submit,
+body.qbls-design #login .submit {
+	clear: both;
+	margin: 0;
+	padding: 0;
+}
+body.qbls-design #login .button-primary,
+body.qbls-design #login .button-primary.button-large {
+	float: none;
+	box-sizing: border-box;
+	width: 100%;
+	height: auto;
+	min-height: 46px;
+	margin: 0;
+	padding: 10px 20px;
+	border: 1px solid var(--qbls-accent);
+	border-radius: var(--qbls-radius);
+	background: var(--qbls-accent);
+	box-shadow: none;
+	color: var(--qbls-accent-text);
+	font-family: inherit;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-shadow: none;
+	cursor: pointer;
+	transition: background-color .15s, border-color .15s, box-shadow .15s, transform .1s;
+}
+body.qbls-design #login .button-primary:hover {
+	border-color: var(--qbls-accent-hover);
+	background: var(--qbls-accent-hover);
+	color: var(--qbls-accent-text);
+}
+body.qbls-design #login .button-primary:focus {
+	box-shadow: 0 0 0 3px var(--qbls-focus);
+	outline: 2px solid transparent;
+}
+body.qbls-design #login .button-primary:active {
+	transform: translateY(1px);
+}
+body.qbls-design #login .button:not(.button-primary):not(.wp-hide-pw) {
+	min-height: 40px;
+	padding: 6px 16px;
+	border: 1px solid var(--qbls-field-line);
+	border-radius: var(--qbls-radius);
+	background: transparent;
+	box-shadow: none;
+	color: var(--qbls-text);
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 500;
+	text-shadow: none;
+}
+body.qbls-design #login .button:not(.button-primary):not(.wp-hide-pw):hover {
+	border-color: var(--qbls-accent);
+	color: var(--qbls-text);
+	background: color-mix(in srgb, var(--qbls-text) 5%, transparent);
+}
+body.qbls-design #login .button:not(.button-primary):not(.wp-hide-pw):focus {
+	box-shadow: 0 0 0 3px var(--qbls-focus);
+	outline: 2px solid transparent;
+}
+body.qbls-design #login .reset-pass-submit {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+body.qbls-design #login .reset-pass-submit .button {
+	width: 100%;
+}
+
+body.qbls-design #login a {
+	color: var(--qbls-link);
+}
+body.qbls-design #login a:focus {
+	box-shadow: none;
+	outline: 0;
+}
+body.qbls-design #login a:focus-visible {
+	outline: 2px solid var(--qbls-accent);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+body.qbls-design #login #nav,
+body.qbls-design #login #backtoblog {
+	margin: 18px 0 0;
+	padding: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	text-align: center;
+	color: var(--qbls-muted);
+}
+body.qbls-design #login #backtoblog {
+	margin-top: 8px;
+}
+body.qbls-design #login #nav a,
+body.qbls-design #login #backtoblog a,
+body.qbls-design #login .privacy-policy-page-link a {
+	color: var(--qbls-muted);
+	text-decoration: none;
+}
+body.qbls-design #login #nav a:hover,
+body.qbls-design #login #backtoblog a:hover,
+body.qbls-design #login .privacy-policy-page-link a:hover {
+	color: var(--qbls-link);
+	text-decoration: underline;
+}
+body.qbls-design #login .privacy-policy-page-link {
+	margin: 14px 0 0;
+	font-size: 13px;
+	text-align: center;
+}
+
+body.qbls-design #login :is(.message, .notice, .success, #login_error) {
+	box-sizing: border-box;
+	margin: 0 0 18px;
+	padding: 12px 14px;
+	border: 1px solid color-mix(in srgb, var(--qbls-accent) 30%, transparent);
+	border-radius: var(--qbls-radius);
+	background: color-mix(in srgb, var(--qbls-accent) 9%, var(--qbls-card-surface));
+	box-shadow: none;
+	color: var(--qbls-text);
+	font-size: 13.5px;
+	line-height: 1.5;
+}
+body.qbls-design #login :is(#login_error, .notice-error) {
+	border-color: color-mix(in srgb, var(--qbls-error) 45%, transparent);
+	background: color-mix(in srgb, var(--qbls-error) 10%, var(--qbls-card-surface));
+}
+body.qbls-design #login :is(.success, .notice-success) {
+	border-color: color-mix(in srgb, var(--qbls-ok) 45%, transparent);
+	background: color-mix(in srgb, var(--qbls-ok) 10%, var(--qbls-card-surface));
+}
+body.qbls-design #login #login_error a,
+body.qbls-design #login .message a {
+	color: inherit;
+	text-decoration: underline;
+}
+
+body.qbls-design #login #pass-strength-result {
+	box-sizing: border-box;
+	width: 100%;
+	margin: -8px 0 16px;
+	padding: 6px 10px;
+	border-radius: var(--qbls-radius);
+	font-size: 13px;
+}
+body.qbls-design #login :is(.indicator-hint, #reg_passmail, .description) {
+	color: var(--qbls-muted);
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+body.qbls-design #login .pw-weak {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0 0 16px;
+}
+
+body.qbls-design .language-switcher {
+	position: relative;
+	z-index: 1;
+	margin: 22px auto 0;
+	padding: 0;
+}
+body.qbls-design .language-switcher form {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+}
+body.qbls-design .language-switcher label .dashicons {
+	color: var(--qbls-page-text);
+}
+body.qbls-design .language-switcher select {
+	min-height: 34px;
+	padding: 2px 30px 2px 10px;
+	border: 1px solid color-mix(in srgb, var(--qbls-page-text) 35%, transparent);
+	border-radius: var(--qbls-radius);
+	background-color: color-mix(in srgb, var(--qbls-page-text) 8%, transparent);
+	color: var(--qbls-page-text);
+	font-family: inherit;
+	font-size: 13px;
+}
+body.qbls-design .language-switcher select option {
+	color: #1d2327;
+	background: #fff;
+}
+body.qbls-design .language-switcher .button {
+	min-height: 34px;
+	border: 1px solid color-mix(in srgb, var(--qbls-page-text) 35%, transparent);
+	border-radius: var(--qbls-radius);
+	background: transparent;
+	box-shadow: none;
+	color: var(--qbls-page-text);
+	font-family: inherit;
+	font-size: 13px;
+}
+body.qbls-design .qbls-footer {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--qbls-width);
+	margin: 22px auto 0;
+	color: var(--qbls-page-text);
+	font-size: 12.5px;
+	line-height: 1.55;
+	text-align: center;
+}
+body.qbls-design .qbls-footer:empty {
+	display: none;
+}
+body.qbls-design .qbls-footer a {
+	color: var(--qbls-page-text);
+	font-weight: 500;
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+body.qbls-design .clear {
+	display: none;
+}
+
+body.qbls-l-classic #login form {
+	padding: 26px 24px 24px;
+	border: 1px solid var(--qbls-card-border);
+	border-radius: var(--qbls-card-radius);
+	background: var(--qbls-card-surface);
+	box-shadow: var(--qbls-shadow);
+}
+body.qbls-l-classic #login #nav,
+body.qbls-l-classic #login #backtoblog {
+	color: var(--qbls-page-text);
+}
+body.qbls-l-classic #login #nav a,
+body.qbls-l-classic #login #backtoblog a {
+	color: var(--qbls-page-text);
+}
+
+body.qbls-l-card #login {
+	padding: 36px 34px 28px;
+	border: 1px solid var(--qbls-card-border);
+	border-radius: var(--qbls-card-radius);
+	background: var(--qbls-card-surface);
+	box-shadow: var(--qbls-shadow);
+}
+
+body.qbls-l-minimal #login {
+	text-align: left;
+}
+body.qbls-l-minimal #login :is(h1, .wp-login-logo) a {
+	margin-left: 0;
+	background-position: left center;
+}
+body.qbls-l-minimal.qbls-logo-text #login :is(h1, .wp-login-logo) a {
+	text-align: left;
+}
+body.qbls-l-minimal #login .qbls-intro,
+body.qbls-l-minimal #login #nav,
+body.qbls-l-minimal #login #backtoblog,
+body.qbls-l-minimal #login .privacy-policy-page-link {
+	text-align: left;
+}
+body.qbls-l-minimal #login .qbls-heading {
+	font-size: 28px;
+	letter-spacing: -.025em;
+}
+body.qbls-l-minimal #login :is(input[type=text], input[type=password], input[type=email], input[type=number], input[type=tel], input[type=url], .input) {
+	padding: 10px 0;
+	border-width: 0 0 1px;
+	border-radius: 0;
+	background: transparent;
+}
+body.qbls-l-minimal #login :is(input[type=text], input[type=password], input[type=email], input[type=number], input[type=tel], input[type=url], .input):focus {
+	border-color: var(--qbls-accent);
+	box-shadow: 0 1px 0 0 var(--qbls-accent);
+}
+body.qbls-l-minimal #login .wp-pwd input {
+	padding-right: 44px;
+}
+body.qbls-l-minimal #login .button.wp-hide-pw {
+	right: -6px;
+}
+body.qbls-l-minimal #login label {
+	margin-bottom: 0;
+	color: var(--qbls-muted);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+}
+body.qbls-l-minimal #login .forgetmenot label,
+body.qbls-l-minimal #login .qbls-trust label,
+body.qbls-l-minimal #login .pw-weak label {
+	color: var(--qbls-text);
+	font-size: 13.5px;
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
+}
+body.qbls-l-minimal #login .forgetmenot {
+	margin-top: 4px;
+}
+body.qbls-l-minimal #login .qbls-alt-methods {
+	text-align: left;
+}
+body.qbls-l-minimal #login .qbls-captcha {
+	justify-content: flex-start;
+}
+body.qbls-l-minimal .qbls-footer {
+	text-align: left;
+}
+body.qbls-l-minimal .language-switcher {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--qbls-width);
+}
+body.qbls-l-minimal .language-switcher form {
+	justify-content: flex-start;
+}
+
+body.qbls-t-classic {
+	--qbls-bg: #f0f0f1;
+	--qbls-bg2: #f0f0f1;
+	--qbls-card: #ffffff;
+	--qbls-text: #1d2327;
+	--qbls-muted: #50575e;
+	--qbls-accent: #2271b1;
+	--qbls-accent-text: #ffffff;
+	--qbls-link: #2271b1;
+	--qbls-field-bg: #ffffff;
+	--qbls-field-border: #8c8f94;
+	--qbls-radius: 6px;
+	--qbls-width: 340px;
+	--qbls-card-border: #dcdcde;
+	--qbls-shadow: 0 1px 3px rgba(0, 0, 0, .05);
+}
+
+body.qbls-t-card {
+	--qbls-bg: #eef1f8;
+	--qbls-bg2: #f8f9fc;
+	--qbls-card: #ffffff;
+	--qbls-text: #0f172a;
+	--qbls-muted: #64748b;
+	--qbls-accent: #4f46e5;
+	--qbls-accent-text: #ffffff;
+	--qbls-link: #4f46e5;
+	--qbls-field-bg: #f8fafc;
+	--qbls-field-border: #dbe1ea;
+	--qbls-radius: 10px;
+	--qbls-width: 400px;
+	--qbls-card-border: #e6eaf2;
+	--qbls-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 24px 60px rgba(15, 23, 42, .10);
+}
+
+body.qbls-t-minimal {
+	--qbls-bg: #ffffff;
+	--qbls-bg2: #ffffff;
+	--qbls-card: #ffffff;
+	--qbls-text: #111827;
+	--qbls-muted: #6b7280;
+	--qbls-accent: #111827;
+	--qbls-accent-text: #ffffff;
+	--qbls-link: #111827;
+	--qbls-field-bg: #ffffff;
+	--qbls-field-border: #d1d5db;
+	--qbls-radius: 0px;
+	--qbls-width: 360px;
+	--qbls-card-border: transparent;
+	--qbls-shadow: none;
+	--qbls-focus: color-mix(in srgb, var(--qbls-accent) 18%, transparent);
+	--qbls-accent-hover: color-mix(in srgb, var(--qbls-accent) 82%, #ffffff);
+}
+
+body.qbls-design.qbls-hide-backlink #backtoblog,
+body.qbls-design.qbls-hide-lostpw .wp-login-lost-password,
+body.qbls-design.qbls-hide-language .language-switcher {
+	display: none;
+}
+
+body.qbls-design.interim-login {
+	padding: 16px;
+	background-attachment: scroll;
+}
+
+@media (hover: none) {
+	body.qbls-design {
+		background-attachment: scroll;
+	}
+}
+
+@media (max-width: 480px) {
+	body.qbls-design {
+		justify-content: flex-start;
+		padding: 28px 12px 24px;
+	}
+	body.qbls-l-card #login {
+		padding: 28px 20px 22px;
+	}
+	body.qbls-l-classic #login form {
+		padding: 22px 18px 20px;
+	}
+	body.qbls-design #login .qbls-heading {
+		font-size: 20px;
+	}
+	body.qbls-l-minimal #login .qbls-heading {
+		font-size: 24px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.qbls-login *,
+	body.qbls-login::before,
+	body.qbls-login::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+@media (forced-colors: active) {
+	body.qbls-design #login .button-primary {
+		border: 1px solid ButtonText;
+	}
+	body.qbls-design #login input[type=checkbox]:checked::before {
+		border-color: Canvas;
+	}
+}
+
+body.qbls-preview:not(.qbls-design) .qbls-intro,
+body.qbls-preview:not(.qbls-design) .qbls-footer {
+	display: none;
+}
